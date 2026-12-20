@@ -1,8 +1,8 @@
-import { SITE_CONFIG } from "./config/site.js?v=3";
-import { escapeHtml, formatFromRub } from "./utils/format.js?v=3";
-import { icon } from "./components/icons.js?v=3";
-import { OBJECT_PRESETS, createDinSwitchboard } from "./components/dinPanel.js?v=3";
-import { mountBeforeAfter } from "./components/beforeAfter.js?v=3";
+import { SITE_CONFIG } from "./config/site.js?v=4";
+import { escapeHtml, formatFromRub } from "./utils/format.js?v=4";
+import { icon } from "./components/icons.js?v=4";
+import { OBJECT_PRESETS, createDinSwitchboard } from "./components/dinPanel.js?v=4";
+import { mountBeforeAfter } from "./components/beforeAfter.js?v=4";
 
 const state = {
   servicesData: null,

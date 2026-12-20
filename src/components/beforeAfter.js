@@ -1,4 +1,4 @@
-import { icon } from "./icons.js?v=3";
+import { icon } from "./icons.js?v=4";
 
 export function mountBeforeAfter(container, onActionClick) {
   if (!container) return;
