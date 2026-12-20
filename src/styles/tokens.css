@@ -1,0 +1,208 @@
+/* Hallmark · v2.0.0 · theme: custom · idea: "Коммерческий портал частного электрика ELECTRIK174 со сметой за 30 секунд" · vibe: "строгий светло-графитовый контраст и кобальтовый акцент" · posture: committed · axes: light-dark/geometric-sans/cool · paper: oklch(98.8% 0.004 250) · accent: oklch(50% 0.22 258) · faces: Commissioner, Golos Text · hero: полноразмерная тёмная сцена с реальным монтажом щита, тремя фактами и расчётом · nav: коммерческая утилитарная полоса и липкая шапка с телефоном 24/7 · footer: компактный 2ГИС-футер с районами Челябинска · job: book */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, смету нужно держать с живым пересчётом и мгновенным звонком в 1 тап */
+
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../public/fonts/commissioner-cyrillic-ext-600.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../public/fonts/commissioner-cyrillic-600.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../public/fonts/commissioner-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../public/fonts/commissioner-cyrillic-ext-700.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../public/fonts/commissioner-cyrillic-700.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../public/fonts/commissioner-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../public/fonts/golos-text-cyrillic-ext-400.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../public/fonts/golos-text-cyrillic-400.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../public/fonts/golos-text-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../../public/fonts/golos-text-cyrillic-ext-500.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../../public/fonts/golos-text-cyrillic-500.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../../public/fonts/golos-text-latin-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../public/fonts/golos-text-cyrillic-ext-600.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../public/fonts/golos-text-cyrillic-600.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../public/fonts/golos-text-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Light Commercial Surfaces (ed43.pro-inspired clarity) */
+  --bg-light: oklch(98.8% 0.004 250);
+  --surface-light: oklch(95.6% 0.006 250);
+  --surface-light-hover: oklch(92.4% 0.009 250);
+  --ink-light: oklch(14.5% 0.015 255);
+  --ink-light-body: oklch(29% 0.015 255);
+  --ink-light-muted: oklch(48% 0.012 255);
+  --rule-light: oklch(15% 0.015 255 / 0.12);
+  --rule-light-strong: oklch(15% 0.015 255 / 0.24);
+
+  /* Obsidian Dark Anchor Surfaces */
+  --bg-dark: oklch(13.5% 0.014 255);
+  --surface-dark: oklch(18.5% 0.015 255);
+  --surface-dark-2: oklch(23% 0.016 255);
+  --ink-dark: oklch(97.5% 0.004 250);
+  --ink-dark-body: oklch(86% 0.008 250);
+  --ink-dark-muted: oklch(68% 0.01 250);
+  --rule-dark: oklch(97% 0.004 250 / 0.14);
+  --rule-dark-strong: oklch(97% 0.004 250 / 0.26);
+
+  /* Electric Cobalt Accent (from ELECTRIK174 VK brand blue) */
+  --accent: oklch(50% 0.22 258);
+  --accent-hover: oklch(44% 0.22 258);
+  --accent-soft: oklch(50% 0.22 258 / 0.12);
+  --accent-on-dark: oklch(66% 0.19 258);
+  --accent-ink: oklch(99% 0.003 250);
+
+  /* Scrims & Shadows */
+  --hero-scrim-start: oklch(12% 0.014 255 / 0.94);
+  --hero-scrim-mid: oklch(12% 0.014 255 / 0.78);
+  --hero-scrim-end: oklch(12% 0.014 255 / 0.22);
+  --backdrop-scrim: oklch(10% 0.012 255 / 0.72);
+  --shadow-card: 0 12px 32px oklch(14% 0.018 255 / 0.08);
+  --shadow-toast: 0 10px 28px oklch(10% 0.015 255 / 0.32);
+
+  /* Typography */
+  --font-display: 'Commissioner', system-ui, -apple-system, sans-serif;
+  --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+
+  --text-display: clamp(2.1rem, 4.6vw, 3.85rem);
+  --text-section: clamp(1.65rem, 3.1vw, 2.65rem);
+  --text-card: clamp(1.125rem, 1.4vw, 1.25rem);
+  --text-lead: clamp(1rem, 1.3vw, 1.15rem);
+  --text-body: 1rem;
+  --text-meta: 0.875rem;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 36px;
+  --space-xl: 56px;
+  --space-2xl: 84px;
+  --col-gap: 24px;
+
+  /* Radii (strictly 1 radius per nesting level) */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --dur-press: 150ms;
+  --dur-ui: 210ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
