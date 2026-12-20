@@ -1,27 +1,28 @@
 import { SITE_CONFIG } from "./config/site.js";
 import { escapeHtml, formatFromRub } from "./utils/format.js";
 import { icon } from "./components/icons.js";
-import { renderEstimator } from "./components/estimator.js";
+import { OBJECT_PRESETS, createDinSwitchboard } from "./components/dinPanel.js";
+import { mountBeforeAfter } from "./components/beforeAfter.js";
 
 const state = {
   servicesData: null,
   worksData: null,
-  activeServiceCat: "all",
+  presetId: "preset-shield",
+  activeModules: ["mod-input", "mod-light", "mod-rooms", "mod-bath"],
+  extraServiceIds: [],
+  activePriceCat: "installation",
   activeWorkCat: "Все",
-  scenarioId: "emergency",
   district: SITE_CONFIG.districts[0],
-  quantities: { "srv-diag": 1, "srv-short": 1 },
   vkDiscount: false,
   comment: "",
   toastTimer: null
 };
 
 const els = {
-  needsRoot: document.getElementById("needs-root"),
-  serviceTabs: document.getElementById("service-tabs"),
-  servicesRoot: document.getElementById("services-root"),
-  priceNote: document.getElementById("price-disclaimer"),
-  estimatorRoot: document.getElementById("estimator-root"),
+  dinRoot: document.getElementById("din-root"),
+  priceTabs: document.getElementById("price-tabs"),
+  priceLedger: document.getElementById("price-ledger-root"),
+  beforeAfterRoot: document.getElementById("before-after-root"),
   workTabs: document.getElementById("work-tabs"),
   worksRoot: document.getElementById("works-root"),
   stepsRoot: document.getElementById("steps-root"),
@@ -35,6 +36,8 @@ const els = {
   mobileNav: document.getElementById("mobile-nav")
 };
 
+let dinController = null;
+
 function notify(text) {
   if (!els.toast) return;
   els.toast.textContent = text;
@@ -45,149 +48,118 @@ function notify(text) {
   }, 3200);
 }
 
-function applyScenario(scenarioId, scrollToEst = false) {
-  const sc = (state.servicesData?.scenarios || []).find((s) => s.id === scenarioId);
-  if (!sc) return;
-  state.scenarioId = sc.id;
-  const nextQty = {};
-  (sc.defaultIds || []).forEach((id) => {
-    nextQty[id] = 1;
+function initDin() {
+  dinController = createDinSwitchboard({
+    container: els.dinRoot,
+    getServicesData: () => state.servicesData,
+    getState: () => state,
+    onApplyPreset: (presetId) => {
+      const p = OBJECT_PRESETS.find((x) => x.id === presetId);
+      if (!p) return;
+      state.presetId = p.id;
+      state.activeModules = [...p.activeIds];
+      dinController?.sync();
+    },
+    onToggleModule: (modId) => {
+      if (modId === "mod-input") return;
+      state.presetId = "";
+      if (state.activeModules.includes(modId)) {
+        state.activeModules = state.activeModules.filter((id) => id !== modId);
+      } else {
+        state.activeModules = [...state.activeModules, modId];
+      }
+      dinController?.sync();
+    },
+    onSelectDistrict: (d) => {
+      state.district = d;
+      dinController?.sync();
+    },
+    onToggleDiscount: (checked) => {
+      state.vkDiscount = checked;
+      dinController?.sync();
+    },
+    onCommentChange: (val) => {
+      state.comment = val;
+    },
+    onRemoveExtra: (srvId) => {
+      state.extraServiceIds = state.extraServiceIds.filter((id) => id !== srvId);
+      renderPrices();
+      dinController?.sync();
+    },
+    onNotify: notify
   });
-  state.quantities = nextQty;
-  renderAll();
-  if (scrollToEst) {
-    document.getElementById("estimator")?.scrollIntoView({ behavior: "smooth" });
-  }
 }
 
-function renderNeeds() {
-  if (!els.needsRoot || !state.servicesData) return;
-  els.needsRoot.innerHTML = state.servicesData.needs
-    .map(
-      (n) => `
-      <button type="button" class="need-card" data-need-scenario="${escapeHtml(n.scenarioId)}">
-        <img class="need-card-media" src="${escapeHtml(n.image)}" alt="${escapeHtml(n.title)}" width="640" height="400" loading="lazy" />
-        <div class="need-card-body">
-          <h3 class="need-card-title">${escapeHtml(n.title)}</h3>
-          <p class="need-card-text">${escapeHtml(n.text)}</p>
-          <div class="need-card-foot">
-            <span class="need-card-price tabular">${escapeHtml(n.price)}</span>
-            <span class="need-card-action">Рассчитать</span>
-          </div>
-        </div>
-      </button>
-    `
-    )
-    .join("");
+function renderPrices() {
+  if (!els.priceTabs || !els.priceLedger || !state.servicesData) return;
+  const cats = state.servicesData.categories || [];
+  const activeCat = cats.find((c) => c.id === state.activePriceCat) || cats[0];
 
-  els.needsRoot.querySelectorAll("[data-need-scenario]").forEach((btn) => {
-    btn.addEventListener("click", () => applyScenario(btn.dataset.needScenario, true));
-  });
-}
-
-function renderServices() {
-  if (!els.servicesRoot || !els.serviceTabs || !state.servicesData) return;
-  const cats = [{ id: "all", label: "Все услуги" }, ...state.servicesData.categories];
-
-  els.serviceTabs.innerHTML = cats
+  els.priceTabs.innerHTML = cats
     .map(
       (c) => `
-      <button type="button" class="filter-tab ${state.activeServiceCat === c.id ? "is-active" : ""}" data-srv-cat="${escapeHtml(c.id)}">
+      <button type="button" class="arch-chip ${c.id === activeCat.id ? "is-active" : ""}" data-price-cat="${escapeHtml(c.id)}">
         ${escapeHtml(c.label)}
       </button>
     `
     )
     .join("");
 
-  els.serviceTabs.querySelectorAll("[data-srv-cat]").forEach((btn) => {
+  els.priceTabs.querySelectorAll("[data-price-cat]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.activeServiceCat = btn.dataset.srvCat;
-      renderServices();
+      state.activePriceCat = btn.dataset.priceCat;
+      renderPrices();
     });
   });
 
-  const visibleItems =
-    state.activeServiceCat === "all"
-      ? state.servicesData.categories.flatMap((c) => c.items)
-      : (state.servicesData.categories.find((c) => c.id === state.activeServiceCat)?.items || []);
-
-  els.servicesRoot.innerHTML = visibleItems
+  els.priceLedger.innerHTML = activeCat.items
     .map((srv) => {
-      const added = (state.quantities[srv.id] || 0) > 0;
+      const added = state.extraServiceIds.includes(srv.id);
       return `
-        <article class="service-card">
-          <img class="service-img" src="${escapeHtml(srv.image)}" alt="${escapeHtml(srv.name)}" width="640" height="400" loading="lazy" />
-          <h3 class="service-title">${escapeHtml(srv.name)}</h3>
-          <div class="service-price tabular">
-            ${formatFromRub(srv.price)}
-            <span class="service-unit">${escapeHtml(srv.unit)}</span>
+        <div class="ledger-row">
+          <div>
+            <div class="ledger-name">${escapeHtml(srv.name)}</div>
+            <div class="ledger-note">${escapeHtml(srv.note)}</div>
           </div>
-          <p class="service-note">${escapeHtml(srv.note)}</p>
-          <button type="button" class="btn btn-secondary-light btn-full service-btn ${added ? "is-added" : ""}" data-add-srv="${escapeHtml(srv.id)}">
-            ${icon(added ? "check" : "plus", 16)}
-            <span>${added ? "В смете" : "Добавить в смету"}</span>
+          <div class="ledger-price tabular">${formatFromRub(srv.price)}</div>
+          <button
+            type="button"
+            class="ledger-add ${added ? "is-added" : ""}"
+            data-toggle-extra="${escapeHtml(srv.id)}"
+            aria-pressed="${added ? "true" : "false"}"
+            aria-label="${added ? "Убрать из сметы" : "Добавить в смету"}: ${escapeHtml(srv.name)}"
+          >
+            ${icon(added ? "check" : "plus", 18)}
           </button>
-        </article>
+        </div>
       `;
     })
     .join("");
 
-  els.servicesRoot.querySelectorAll("[data-add-srv]").forEach((btn) => {
+  els.priceLedger.querySelectorAll("[data-toggle-extra]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const id = btn.dataset.addSrv;
-      if ((state.quantities[id] || 0) > 0) {
-        delete state.quantities[id];
+      const id = btn.dataset.toggleExtra;
+      if (state.extraServiceIds.includes(id)) {
+        state.extraServiceIds = state.extraServiceIds.filter((x) => x !== id);
       } else {
-        state.quantities[id] = 1;
-        notify("Услуга добавлена в смету ниже");
+        state.extraServiceIds = [...state.extraServiceIds, id];
+        notify("Добавлено в спецификацию щита выше");
       }
-      renderServices();
-      renderEstimatorBlock();
+      renderPrices();
+      dinController?.sync();
     });
-  });
-
-  if (els.priceNote && state.servicesData.priceNote) {
-    els.priceNote.textContent = state.servicesData.priceNote;
-  }
-}
-
-function renderEstimatorBlock() {
-  renderEstimator({
-    container: els.estimatorRoot,
-    servicesData: state.servicesData,
-    state,
-    onSelectScenario: (id) => applyScenario(id, false),
-    onSelectDistrict: (d) => {
-      state.district = d;
-      renderEstimatorBlock();
-    },
-    onChangeQty: (id, delta) => {
-      const next = Math.max(0, (state.quantities[id] || 0) + delta);
-      if (next === 0) delete state.quantities[id];
-      else state.quantities[id] = next;
-      renderServices();
-      renderEstimatorBlock();
-    },
-    onToggleDiscount: (checked) => {
-      state.vkDiscount = checked;
-      renderEstimatorBlock();
-    },
-    onCommentChange: (val) => {
-      state.comment = val;
-    },
-    onNotify: notify
   });
 }
 
 function renderWorks() {
-  if (!els.worksRoot || !els.workTabs || !state.worksData) return;
+  if (!els.workTabs || !els.worksRoot || !state.worksData) return;
   const works = state.worksData.works || [];
   const cats = ["Все", ...Array.from(new Set(works.map((w) => w.category)))];
 
   els.workTabs.innerHTML = cats
     .map(
       (c) => `
-      <button type="button" class="filter-tab ${state.activeWorkCat === c ? "is-active" : ""}" data-work-cat="${escapeHtml(c)}">
+      <button type="button" class="arch-chip ${c === state.activeWorkCat ? "is-active" : ""}" data-work-cat="${escapeHtml(c)}">
         ${escapeHtml(c)}
       </button>
     `
@@ -201,18 +173,19 @@ function renderWorks() {
     });
   });
 
-  const filtered = state.activeWorkCat === "Все" ? works : works.filter((w) => w.category === state.activeWorkCat);
+  const visible =
+    state.activeWorkCat === "Все" ? works : works.filter((w) => w.category === state.activeWorkCat);
 
-  els.worksRoot.innerHTML = filtered
+  els.worksRoot.innerHTML = visible
     .map(
-      (w) => `
-      <button type="button" class="work-card" data-open-work="${escapeHtml(w.id)}">
-        <img class="work-img" src="${escapeHtml(w.image)}" alt="${escapeHtml(w.title)}" width="640" height="480" loading="lazy" />
-        <div class="work-body">
-          <span class="work-cat">${escapeHtml(w.category)}</span>
-          <h3 class="work-title">${escapeHtml(w.title)}</h3>
-          <p class="work-summary">${escapeHtml(w.summary)}</p>
+      (w, idx) => `
+      <button type="button" class="work-tile ${idx === 0 && state.activeWorkCat === "Все" ? "is-featured" : ""}" data-open-work="${escapeHtml(w.id)}">
+        <div class="work-tile-img-wrap">
+          <img class="work-tile-img" src="${escapeHtml(w.image)}" alt="${escapeHtml(w.title)}" width="800" height="600" loading="lazy" />
         </div>
+        <span class="work-tile-cat">${escapeHtml(w.category)}</span>
+        <h3 class="work-tile-title">${escapeHtml(w.title)}</h3>
+        <p class="work-tile-desc">${escapeHtml(w.summary)}</p>
       </button>
     `
     )
@@ -232,45 +205,36 @@ function renderWorks() {
   });
 }
 
-function renderSteps() {
-  if (!els.stepsRoot || !state.servicesData) return;
-  els.stepsRoot.innerHTML = state.servicesData.steps
-    .map(
-      (s) => `
-      <div class="step-item">
-        <div class="step-num tabular">${escapeHtml(s.num)}</div>
-        <h3 class="step-title">${escapeHtml(s.title)}</h3>
-        <p class="step-text">${escapeHtml(s.text)}</p>
-      </div>
-    `
-    )
-    .join("");
-}
-
-function renderReviews() {
-  if (!els.reviewsRoot || !state.worksData) return;
-  els.reviewsRoot.innerHTML = state.worksData.reviews
-    .map(
-      (r) => `
-      <article class="review-card">
-        <p class="review-text">«${escapeHtml(r.text)}»</p>
-        <div class="review-meta">
-          <span class="review-author">${escapeHtml(r.author)}</span>
-          <span>${escapeHtml(r.date)}</span>
+function renderProcessAndReviews() {
+  if (els.stepsRoot && state.servicesData) {
+    els.stepsRoot.innerHTML = state.servicesData.steps
+      .map(
+        (s) => `
+        <div class="step-col">
+          <div class="step-index tabular">${escapeHtml(s.num)}</div>
+          <h3 class="step-title">${escapeHtml(s.title)}</h3>
+          <p class="step-desc">${escapeHtml(s.text)}</p>
         </div>
-      </article>
-    `
-    )
-    .join("");
-}
+      `
+      )
+      .join("");
+  }
 
-function renderAll() {
-  renderNeeds();
-  renderServices();
-  renderEstimatorBlock();
-  renderWorks();
-  renderSteps();
-  renderReviews();
+  if (els.reviewsRoot && state.worksData) {
+    els.reviewsRoot.innerHTML = state.worksData.reviews
+      .map(
+        (r) => `
+        <article class="review-item">
+          <p class="review-quote">«${escapeHtml(r.text)}»</p>
+          <div class="review-foot">
+            <span class="review-name">${escapeHtml(r.author)}</span>
+            <span>${escapeHtml(r.date)}</span>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
 }
 
 function wireChrome() {
@@ -299,6 +263,16 @@ function wireChrome() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal();
   });
+
+  mountBeforeAfter(els.beforeAfterRoot, () => {
+    const shieldPreset = OBJECT_PRESETS.find((x) => x.id === "preset-shield");
+    if (shieldPreset) {
+      state.presetId = shieldPreset.id;
+      state.activeModules = [...shieldPreset.activeIds];
+      dinController?.sync();
+    }
+    document.getElementById("din-panel")?.scrollIntoView({ behavior: "smooth" });
+  });
 }
 
 async function init() {
@@ -310,7 +284,10 @@ async function init() {
     ]);
     state.servicesData = await servicesResp.json();
     state.worksData = await worksResp.json();
-    renderAll();
+    initDin();
+    renderPrices();
+    renderWorks();
+    renderProcessAndReviews();
   } catch (err) {
     console.error(err);
   }

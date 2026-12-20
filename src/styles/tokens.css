@@ -1,5 +1,5 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "Коммерческий портал частного электрика ELECTRIK174 со сметой за 30 секунд" · vibe: "строгий светло-графитовый контраст и кобальтовый акцент" · posture: committed · axes: light-dark/geometric-sans/cool · paper: oklch(98.8% 0.004 250) · accent: oklch(50% 0.22 258) · faces: Commissioner, Golos Text · hero: полноразмерная тёмная сцена с реальным монтажом щита, тремя фактами и расчётом · nav: коммерческая утилитарная полоса и липкая шапка с телефоном 24/7 · footer: компактный 2ГИС-футер с районами Челябинска · job: book */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, смету нужно держать с живым пересчётом и мгновенным звонком в 1 тап */
+/* Hallmark · v2.0.0 · theme: custom · idea: "Интерактивный DIN-электрощит с расчётом нагрузки и живым сравнением До/После ELECTRIK174" · vibe: "швейцарский промышленный минимализм, сетка 1px, матовый графит, медь и кобальт" · posture: committed · axes: editorial-industrial/geometric-sans/cool · paper: oklch(97.8% 0.004 250) · accent: oklch(50% 0.22 258) · faces: Commissioner, Golos Text · hero: асимметричный инженерный первый экран с 1px-сеткой и макро монтажа DIN-автомата · nav: жёсткая архитектурная шапка 1px с телефоном 24/7 и переходом в щит · footer: строгий 2ГИС-футер с 6 районами Челябинска · job: book */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, держим строго 1px архитектурные линии без скруглённых карточных коробок, вся глубина в тактильном DIN-щите, реальном До/После и точных отступах */
 
 @font-face {
   font-family: 'Commissioner';
@@ -16,7 +16,7 @@
   font-weight: 600;
   font-display: swap;
   src: url('../../public/fonts/commissioner-cyrillic-600.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+20BD, U+2116;
 }
 
 @font-face {
@@ -43,7 +43,7 @@
   font-weight: 700;
   font-display: swap;
   src: url('../../public/fonts/commissioner-cyrillic-700.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+20BD, U+2116;
 }
 
 @font-face {
@@ -70,7 +70,7 @@
   font-weight: 400;
   font-display: swap;
   src: url('../../public/fonts/golos-text-cyrillic-400.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+20BD, U+2116;
 }
 
 @font-face {
@@ -97,7 +97,7 @@
   font-weight: 500;
   font-display: swap;
   src: url('../../public/fonts/golos-text-cyrillic-500.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+20BD, U+2116;
 }
 
 @font-face {
@@ -124,7 +124,7 @@
   font-weight: 600;
   font-display: swap;
   src: url('../../public/fonts/golos-text-cyrillic-600.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+20BD, U+2116;
 }
 
 @font-face {
@@ -137,54 +137,72 @@
 }
 
 :root {
-  /* Light Commercial Surfaces (ed43.pro-inspired clarity) */
-  --bg-light: oklch(98.8% 0.004 250);
-  --surface-light: oklch(95.6% 0.006 250);
-  --surface-light-hover: oklch(92.4% 0.009 250);
-  --ink-light: oklch(14.5% 0.015 255);
-  --ink-light-body: oklch(29% 0.015 255);
-  --ink-light-muted: oklch(48% 0.012 255);
-  --rule-light: oklch(15% 0.015 255 / 0.12);
-  --rule-light-strong: oklch(15% 0.015 255 / 0.24);
+  /* Swiss Technical Light Canvas */
+  --bg-light: oklch(97.8% 0.004 250);
+  --surface-light: oklch(94.6% 0.006 250);
+  --surface-light-hover: oklch(91.4% 0.009 250);
+  --ink-light: oklch(14% 0.014 255);
+  --ink-light-body: oklch(30% 0.014 255);
+  --ink-light-muted: oklch(46% 0.012 255);
+  --rule-light: oklch(14% 0.014 255 / 0.14);
+  --rule-light-strong: oklch(14% 0.014 255 / 0.28);
 
-  /* Obsidian Dark Anchor Surfaces */
-  --bg-dark: oklch(13.5% 0.014 255);
-  --surface-dark: oklch(18.5% 0.015 255);
-  --surface-dark-2: oklch(23% 0.016 255);
-  --ink-dark: oklch(97.5% 0.004 250);
-  --ink-dark-body: oklch(86% 0.008 250);
+  /* Matte Anodized Graphite Surfaces */
+  --bg-dark: oklch(13% 0.013 255);
+  --surface-dark: oklch(17.5% 0.014 255);
+  --surface-dark-2: oklch(22.5% 0.015 255);
+  --ink-dark: oklch(97.2% 0.004 250);
+  --ink-dark-body: oklch(84% 0.008 250);
   --ink-dark-muted: oklch(68% 0.01 250);
   --rule-dark: oklch(97% 0.004 250 / 0.14);
-  --rule-dark-strong: oklch(97% 0.004 250 / 0.26);
+  --rule-dark-strong: oklch(97% 0.004 250 / 0.28);
 
-  /* Electric Cobalt Accent (from ELECTRIK174 VK brand blue) */
+  /* Optical Image Outlines (better-ui pure white/black 10%) */
+  --img-outline-dark: oklch(1 0 0 / 0.1);
+  --img-outline-light: oklch(0 0 0 / 0.1);
+
+  /* Tactile DIN Switchgear Materials */
+  --din-rail-metal: oklch(40% 0.012 250);
+  --din-rail-highlight: oklch(56% 0.012 250);
+  --din-rail-slot: oklch(11% 0.01 255);
+  --din-body-on: oklch(95.5% 0.005 250);
+  --din-body-off: oklch(23.5% 0.014 255);
+  --din-lever-on: oklch(50% 0.22 258);
+  --din-lever-off: oklch(42% 0.015 255);
+  --din-copper: oklch(68% 0.14 55);
+  --din-led-ok: oklch(72% 0.17 150);
+  --din-led-warn: oklch(76% 0.16 75);
+
+  /* Physical Optical Shadows for Hardware & Overlays */
+  --shadow-din-unit: 0 1px 0 oklch(1 0 0 / 0.14) inset, 0 4px 10px oklch(0 0 0 / 0.34);
+  --shadow-din-unit-on: 0 1px 0 oklch(1 0 0 / 0.85) inset, 0 6px 14px oklch(0 0 0 / 0.42);
+  --shadow-din-lever: 0 1px 0 oklch(1 0 0 / 0.35) inset, 0 2px 4px oklch(0 0 0 / 0.45);
+  --shadow-btn-primary: 0 1px 0 oklch(1 0 0 / 0.24) inset, 0 2px 6px oklch(0 0 0 / 0.22);
+  --shadow-modal: 0 24px 64px oklch(0 0 0 / 0.55);
+
+  /* Electric Cobalt Signal Accent (<= 6% of screen) */
   --accent: oklch(50% 0.22 258);
   --accent-hover: oklch(44% 0.22 258);
-  --accent-soft: oklch(50% 0.22 258 / 0.12);
-  --accent-on-dark: oklch(66% 0.19 258);
+  --accent-soft: oklch(50% 0.22 258 / 0.1);
+  --accent-on-dark: oklch(68% 0.18 258);
   --accent-ink: oklch(99% 0.003 250);
 
-  /* Scrims & Shadows */
-  --hero-scrim-start: oklch(12% 0.014 255 / 0.94);
-  --hero-scrim-mid: oklch(12% 0.014 255 / 0.78);
-  --hero-scrim-end: oklch(12% 0.014 255 / 0.22);
-  --backdrop-scrim: oklch(10% 0.012 255 / 0.72);
-  --shadow-card: 0 12px 32px oklch(14% 0.018 255 / 0.08);
-  --shadow-toast: 0 10px 28px oklch(10% 0.015 255 / 0.32);
+  --backdrop-scrim: oklch(9% 0.012 255 / 0.78);
 
   /* Typography */
   --font-display: 'Commissioner', system-ui, -apple-system, sans-serif;
   --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
 
-  --text-display: clamp(2.1rem, 4.6vw, 3.85rem);
-  --text-section: clamp(1.65rem, 3.1vw, 2.65rem);
-  --text-card: clamp(1.125rem, 1.4vw, 1.25rem);
-  --text-lead: clamp(1rem, 1.3vw, 1.15rem);
+  --text-display: clamp(2.15rem, 4.9vw, 4.15rem);
+  --text-section: clamp(1.65rem, 3.2vw, 2.75rem);
+  --text-card: clamp(1.1rem, 1.35vw, 1.25rem);
+  --text-lead: clamp(1rem, 1.25vw, 1.125rem);
   --text-body: 1rem;
   --text-meta: 0.875rem;
+  --text-micro: 0.75rem;
 
-  /* Spacing & Layout */
-  --container-max: 1240px;
+  /* Strict 4px Architectural Spacing Scale */
+  --container-max: 1280px;
   --gutter: clamp(16px, 3vw, 32px);
   --space-3xs: 4px;
   --space-2xs: 8px;
@@ -196,13 +214,16 @@
   --space-2xl: 84px;
   --col-gap: 24px;
 
-  /* Radii (strictly 1 radius per nesting level) */
-  --radius-card: 16px;
-  --radius-control: 10px;
-  --radius-pill: 999px;
+  /* Crisp Concentric Architectural Radii */
+  --radius-sharp: 2px;
+  --radius-lever: 5px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
 
-  /* Motion */
+  /* Motion (better-motion exact timings & no-bounce ease-out) */
   --dur-press: 150ms;
-  --dur-ui: 210ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 200ms;
+  --dur-panel: 260ms;
+  --dur-exit: 150ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
