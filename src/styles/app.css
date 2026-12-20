@@ -916,6 +916,20 @@ section[id] {
   gap: var(--space-2xs);
 }
 
+.spec-copy-status {
+  display: none;
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--accent);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-control);
+  background-color: var(--accent-soft);
+}
+
+.spec-copy-status.is-visible {
+  display: block;
+}
+
 /* 3. Clean 1px Architectural Price Ledger */
 .ledger-wrap {
   border-top: 1px solid var(--rule-light-strong);
@@ -998,6 +1012,7 @@ section[id] {
   outline-offset: -1px;
   user-select: none;
   touch-action: pan-y;
+  cursor: ew-resize;
 }
 
 .ba-img {
@@ -1006,7 +1021,7 @@ section[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: center;
   pointer-events: none;
 }
 
@@ -1077,6 +1092,7 @@ section[id] {
   opacity: 0;
   cursor: ew-resize;
   z-index: 5;
+  pointer-events: none;
 }
 
 .ba-editorial {

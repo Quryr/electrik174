@@ -1,6 +1,6 @@
-import { SITE_CONFIG } from "../config/site.js";
-import { escapeHtml, formatFromRub, formatRub } from "../utils/format.js";
-import { icon } from "./icons.js";
+import { SITE_CONFIG } from "../config/site.js?v=3";
+import { escapeHtml, formatFromRub, formatRub } from "../utils/format.js?v=3";
+import { icon } from "./icons.js?v=3";
 
 export const DIN_MODULES = [
   {
@@ -391,15 +391,26 @@ export function createDinSwitchboard({
         </div>
 
         <div class="spec-actions">
-          <button type="button" class="btn btn-primary btn-full" id="din-send-vk">
+          <a
+            class="btn btn-primary btn-full"
+            id="din-send-vk"
+            href="${SITE_CONFIG.vkMessageUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             ${icon("copy", 18)}
             <span>Скопировать схему и открыть ВК</span>
+          </a>
+          <button type="button" class="btn btn-outline-light btn-full" id="din-copy-only">
+            ${icon("check", 18)}
+            <span>Просто скопировать смету</span>
           </button>
           <a class="btn btn-outline-light btn-full tabular" href="${SITE_CONFIG.phonePrimaryHref}">
             ${icon("phone", 18)}
             <span>Позвонить ${SITE_CONFIG.phonePrimary}</span>
           </a>
         </div>
+        <div class="spec-copy-status" id="din-copy-status" aria-live="polite"></div>
       </aside>
     </div>
   `;
@@ -439,7 +450,31 @@ export function createDinSwitchboard({
     onCommentChange(e.target.value);
   });
 
-  container.querySelector("#din-send-vk")?.addEventListener("click", async () => {
+  const copyStatusEl = container.querySelector("#din-copy-status");
+
+  function copyTextRobust(text) {
+    let copied = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      copied = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch {
+      copied = false;
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).catch(() => {});
+      copied = true;
+    }
+    return copied;
+  }
+
+  function handleCopySpec(openNote) {
     const state = getState();
     const summary = computeSummary(state, getServicesData());
     const text = buildDinRequestText({
@@ -450,13 +485,27 @@ export function createDinSwitchboard({
       total: summary.finalTotal,
       comment: state.comment
     });
-    try {
-      await navigator.clipboard.writeText(text);
-      onNotify("Схема и смета скопированы, вставьте в диалог ВК");
-    } catch {
-      onNotify("Открываю диалог ВКонтакте ELECTRIK174");
+    const ok = copyTextRobust(text);
+    const msg = openNote
+      ? ok
+        ? "Схема и смета скопированы: просто нажмите «Вставить» в открывшемся диалоге ВК"
+        : "Открываю диалог ВКонтакте ELECTRIK174"
+      : ok
+        ? "Схема и расчёт скопированы в буфер обмена"
+        : "Не удалось скопировать автоматически, отправьте расчёт в ВК";
+    if (copyStatusEl) {
+      copyStatusEl.textContent = msg;
+      copyStatusEl.classList.add("is-visible");
     }
-    window.open(SITE_CONFIG.vkMessageUrl, "_blank", "noopener,noreferrer");
+    onNotify(msg);
+  }
+
+  container.querySelector("#din-send-vk")?.addEventListener("click", () => {
+    handleCopySpec(true);
+  });
+
+  container.querySelector("#din-copy-only")?.addEventListener("click", () => {
+    handleCopySpec(false);
   });
 
   const activeCountEl = container.querySelector("#din-active-count");
